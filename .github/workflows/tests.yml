@@ -189,7 +189,9 @@ jobs:
           package_spec: "nbclient[test] ipykernel"
           package_download_extra_args: "--use-pep517"
           test_command: "echo 'hello'"
-          extra_test: "pytest"
+          # nbclient turns warnings into errors and leaves this option unset, so with pytest 9.2
+          # the pytest-asyncio warning about the unset option stops pytest before it runs a test.
+          extra_test: "pytest -o asyncio_default_fixture_loop_scope=function"
           env_values: IPYKERNEL_CELL_NAME=\<IPY-INPUT\>
 
   binder_link:
