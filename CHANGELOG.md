@@ -2,6 +2,30 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 1.2.0
+
+([Full Changelog](https://github.com/jupyterlab/maintainer-tools/compare/v1...1530cabdfcf312660a8ac0809a51d813f9111988))
+
+### Bugs fixed
+
+- Avoid excessive time spent on hashing twice for cache [#321](https://github.com/jupyterlab/maintainer-tools/pull/321) ([@krassowski](https://github.com/krassowski), [@jasongrout](https://github.com/jasongrout))
+
+### Maintenance and upkeep improvements
+
+- Bump Python versions: min 3.11, max 3.15 [#319](https://github.com/jupyterlab/maintainer-tools/pull/319) ([@Darshan808](https://github.com/Darshan808), [@krassowski](https://github.com/krassowski))
+- Fix CI failing on `downstream_overrides` jobs [#318](https://github.com/jupyterlab/maintainer-tools/pull/318) ([@krassowski](https://github.com/krassowski), [@Yann-P](https://github.com/Yann-P))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/maintainer-tools/graphs/contributors?from=2026-10-27&to=2026-11-30&type=c))
+
+@Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3ADarshan808+updated%3A2026-10-27..2026-11-30&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3Ajasongrout+updated%3A2026-10-27..2026-11-30&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3Akrassowski+updated%3A2026-10-27..2026-11-30&type=Issues)) | @Yann-P ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3AYann-P+updated%3A2026-10-27..2026-11-30&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 1.1.2
 
 ([Full Changelog](https://github.com/jupyterlab/maintainer-tools/compare/v1...22ec9cf644b79483aca018ee41167c11e9783109))
@@ -18,8 +42,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlab/maintainer-tools/graphs/contributors?from=2026-10-26&to=2026-10-27&type=c))
 
 @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3ADarshan808+updated%3A2026-10-26..2026-10-27&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3Akrassowski+updated%3A2026-10-26..2026-10-27&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 1.1.1
 
