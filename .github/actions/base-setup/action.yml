@@ -37,7 +37,7 @@ runs:
         if [ $DEPENDENCY_TYPE == "pre" ]; then
           DEFAULT_PYTHON="3.15"
         elif [ $DEPENDENCY_TYPE == "minimum" ]; then
-          DEFAULT_PYTHON="3.10"
+          DEFAULT_PYTHON="3.11"
         elif [ $DEPENDENCY_TYPE != "standard" ]; then
           echo "Unrecognized dependency type $DEPENDENCY_TYPE"
           exit 1
@@ -62,6 +62,18 @@ runs:
       env:
         INPUTS_DEPENDENCY_TYPE: ${{ inputs.dependency_type }}
         INPUTS_PYTHON_PACKAGE_MANAGER: ${{ inputs.python_package_manager }}
+
+    # The post step of actions/cache evaluates its inputs again, when the
+    # workspace holds node_modules and build output, so hash the files once here.
+    - name: Hash dependency files
+      id: hash
+      shell: bash
+      run: |
+        echo "python=$PYTHON_FILES_HASH" >> "$GITHUB_OUTPUT"
+        echo "conda=$CONDA_FILES_HASH" >> "$GITHUB_OUTPUT"
+      env:
+        PYTHON_FILES_HASH: ${{ hashFiles('setup.cfg', 'setup.py', '**/requirements.txt', '**/pyproject.toml') }}
+        CONDA_FILES_HASH: ${{ hashFiles('**/environment*.yml') }}
 
     - name: Install Python
       uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
@@ -92,7 +104,7 @@ runs:
       uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
       with:
         path: ${{ steps.python-pm-cache.outputs.dir }}
-        key: ${{ env.CACHE_PREFIX }}-${{ steps.python-pm-cache.outputs.cache-key }}-${{ env.PYTHON_VERSION }}-${{ env.DEPENDENCY_TYPE }}${{ inputs.python_cache_key_suffix && format('-{0}', inputs.python_cache_key_suffix) || '' }}-${{ hashFiles('setup.cfg', 'setup.py', '**/requirements.txt', '**/pyproject.toml') }}
+        key: ${{ env.CACHE_PREFIX }}-${{ steps.python-pm-cache.outputs.cache-key }}-${{ env.PYTHON_VERSION }}-${{ env.DEPENDENCY_TYPE }}${{ inputs.python_cache_key_suffix && format('-{0}', inputs.python_cache_key_suffix) || '' }}-${{ steps.hash.outputs.python }}
 
     - name: Detect package manager
       id: detect-pm
@@ -178,12 +190,20 @@ runs:
         key: ${{ env.CACHE_PREFIX }}-${{ steps.detect-pm.outputs.manager }}-${{ env.NODE_VERSION }}-${{ steps.detect-pm.outputs.lock-hash }}
         restore-keys: ${{ steps.pm-cache.outputs.restore-key }}
 
+    - name: Hash documentation files
+      id: hash-docs
+      if: ${{ matrix.group == 'link_check' }}
+      shell: bash
+      run: echo "docs=$DOCS_HASH" >> "$GITHUB_OUTPUT"
+      env:
+        DOCS_HASH: ${{ hashFiles('**/*.md', '**/*.rst') }}
+
     - name: Cache checked links
       if: ${{ matrix.group == 'link_check' }}
       uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
       with:
         path: ~/.cache/pytest-link-check
-        key: ${{ env.CACHE_PREFIX }}-linkcheck-${{ hashFiles('**/*.md', '**/*.rst') }}-links
+        key: ${{ env.CACHE_PREFIX }}-linkcheck-${{ steps.hash-docs.outputs.docs }}-links
         restore-keys: |
           ${{ env.CACHE_PREFIX }}-linkcheck-
 
@@ -191,8 +211,7 @@ runs:
       uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
       with:
         path: ~/conda_pkgs_dir
-        key: ${{ env.CACHE_PREFIX  }}-conda-${{ env.CACHE_NUMBER }}-${{
-          hashFiles('**/environment*.yml') }}
+        key: ${{ env.CACHE_PREFIX  }}-conda-${{ env.CACHE_NUMBER }}-${{ steps.hash.outputs.conda }}
         restore-keys: |
           ${{ env.CACHE_PREFIX }}-conda-
 
