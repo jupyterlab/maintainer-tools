@@ -84,7 +84,7 @@ runs:
     - name: Install uv
       if: env.PYTHON_PACKAGE_MANAGER == 'uv pip'
       shell: bash
-      run: python -m pip install --upgrade uv
+      run: python -m pip install --require-hashes -r "$GITHUB_ACTION_PATH/uv-requirements.txt"
 
     # Cache the dependencies installed by the selected Python package manager.
     # We cannot use the builtin cache because it errors out with the files
