@@ -29,7 +29,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: jupyterlab/maintainer-tools/.github/actions/base-setup@93556350e3433849ea434d68e8b8f7d9e9a402a4 # v1
+      - uses: jupyterlab/maintainer-tools/.github/actions/base-setup@e0531d17898ade9ef2ccaa4e3110695cf84ba2ac # main
 
       - name: Prep Release
         id: prep-release
