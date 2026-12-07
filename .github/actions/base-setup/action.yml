@@ -84,7 +84,7 @@ runs:
     - name: Install uv
       if: env.PYTHON_PACKAGE_MANAGER == 'uv pip'
       shell: bash
-      run: python -m pip install --upgrade uv
+      run: python -m pip install --require-hashes -r "$GITHUB_ACTION_PATH/uv-requirements.txt"
 
     # Cache the dependencies installed by the selected Python package manager.
     # We cannot use the builtin cache because it errors out with the files
@@ -225,21 +225,34 @@ runs:
       run: |
         set -eux
         echo "::group::Upgrade packaging dependencies"
-        HATCH_SPEC="hatch>=1.16.5"
-        if [ "$PYTHON_PACKAGE_MANAGER" == "uv pip" ]; then
-          # Install hatch straight into the system environment instead of an
-          # isolated `uv tool`/pipx venv: this is a throwaway CI runner about
-          # to install project deps into that same environment anyway, so
-          # there's nothing to isolate hatch from, and skipping the separate
-          # venv avoids an extra resolve/install step.
-          uv pip install --system --upgrade pip "$HATCH_SPEC"
+        # hatch gets an environment of its own, so that the minimum versions of a project cannot break it
+        HATCH_VENV="$RUNNER_TEMP/hatch-venv"
+        HATCH_BIN="$RUNNER_TEMP/hatch-bin"
+        HATCH_REQUIREMENTS="$GITHUB_ACTION_PATH/hatch-requirements.txt"
+        if [ "$RUNNER_OS" == "Windows" ]; then
+          HATCH_PYTHON="$HATCH_VENV/Scripts/python.exe"
+          HATCH_EXE="$HATCH_VENV/Scripts/hatch.exe"
         else
-          python -m pip install --upgrade pip pipx
-          if [ "$RUNNER_OS" != "Windows" ]; then
-            pipx install "$HATCH_SPEC" --python "$(which python)"
-          else
-            pipx install "$HATCH_SPEC"
-          fi
+          HATCH_PYTHON="$HATCH_VENV/bin/python"
+          HATCH_EXE="$HATCH_VENV/bin/hatch"
+        fi
+        if [ "$PYTHON_PACKAGE_MANAGER" == "uv pip" ]; then
+          uv pip install --system --upgrade pip
+          python -m venv --clear --without-pip "$HATCH_VENV"
+          uv pip install --python "$HATCH_PYTHON" --require-hashes -r "$HATCH_REQUIREMENTS"
+        else
+          python -m pip install --upgrade pip
+          python -m venv --clear "$HATCH_VENV"
+          "$HATCH_PYTHON" -m pip install --require-hashes -r "$HATCH_REQUIREMENTS"
+        fi
+        # Only hatch goes on PATH, so that python and pip stay those of the job
+        mkdir -p "$HATCH_BIN"
+        if [ "$RUNNER_OS" == "Windows" ]; then
+          cp "$HATCH_EXE" "$HATCH_BIN/"
+          cygpath -w "$HATCH_BIN" >> "$GITHUB_PATH"
+        else
+          ln -sf "$HATCH_EXE" "$HATCH_BIN/hatch"
+          echo "$HATCH_BIN" >> "$GITHUB_PATH"
         fi
         echo "::endgroup::"
 

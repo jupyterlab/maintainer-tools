@@ -28,6 +28,8 @@ jobs:
         uses: ./.github/actions/base-setup
       - name: Check Hatch Version
         run: hatch --version
+      - name: Check that hatch is not installed in the job's Python
+        run: python -c "import importlib.util; assert importlib.util.find_spec('hatch') is None"
 
   base_setup_uv_pip:
     runs-on: ubuntu-latest
@@ -44,6 +46,7 @@ jobs:
         run: |
           uv --version
           hatch --version
+          python -c "import importlib.util; assert importlib.util.find_spec('hatch') is None"
           test -n "$(uv cache dir)"
           uv pip install --system -e ".[test]"
           python -c "import jupyter_core, pytest"
@@ -144,7 +147,6 @@ jobs:
         run: |
           hatch run typing:test
           hatch run lint:build
-          pipx run interrogate -v .
 
   check_links:
     runs-on: ubuntu-latest

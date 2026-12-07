@@ -20,3 +20,13 @@ updates:
           - "*"
     cooldown:
       default-days: 7
+  - package-ecosystem: "uv"
+    directory: "/.github/actions/base-setup"
+    schedule:
+      interval: "weekly"
+    groups:
+      base-setup:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 7
