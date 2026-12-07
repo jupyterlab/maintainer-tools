@@ -2,6 +2,30 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 1.3.0
+
+([Full Changelog](https://github.com/jupyterlab/maintainer-tools/compare/v1...e4b747b72b95be24110daf9bf2981615ca7b5ec6))
+
+### Bugs fixed
+
+- Retry on network error of yarn setup, do not drop yarn cache output [#317](https://github.com/jupyterlab/maintainer-tools/pull/317) ([@krassowski](https://github.com/krassowski), [@MUFFANUJ](https://github.com/MUFFANUJ))
+
+### Maintenance and upkeep improvements
+
+- Bump releaser pin [#325](https://github.com/jupyterlab/maintainer-tools/pull/325) ([@krassowski](https://github.com/krassowski), [@brichet](https://github.com/brichet))
+- Fix `base-setup` failing on Ubuntu runners, drop `pipx` [#323](https://github.com/jupyterlab/maintainer-tools/pull/323) ([@krassowski](https://github.com/krassowski), [@Yann-P](https://github.com/Yann-P))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/maintainer-tools/graphs/contributors?from=2026-11-30&to=2026-12-07&type=c))
+
+@brichet ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3Abrichet+updated%3A2026-11-30..2026-12-07&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3Akrassowski+updated%3A2026-11-30..2026-12-07&type=Issues)) | @MUFFANUJ ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3AMUFFANUJ+updated%3A2026-11-30..2026-12-07&type=Issues)) | @Yann-P ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3AYann-P+updated%3A2026-11-30..2026-12-07&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 1.2.0
 
 ([Full Changelog](https://github.com/jupyterlab/maintainer-tools/compare/v1...1530cabdfcf312660a8ac0809a51d813f9111988))
@@ -23,8 +47,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlab/maintainer-tools/graphs/contributors?from=2026-10-27&to=2026-11-30&type=c))
 
 @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3ADarshan808+updated%3A2026-10-27..2026-11-30&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3Ajasongrout+updated%3A2026-10-27..2026-11-30&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3Akrassowski+updated%3A2026-10-27..2026-11-30&type=Issues)) | @Yann-P ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fmaintainer-tools+involves%3AYann-P+updated%3A2026-10-27..2026-11-30&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 1.1.2
 
